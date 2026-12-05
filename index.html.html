@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Career Compass – Sai Vidya Institute of Technology × BRS Global School</title>
+<style>
+:root{--bg:#fbf6f0;--card:#fff;--ink:#2a2420;--mute:#6b625b;--acc:#d9661a;--acc2:#7a3fa0;--line:#eadfd3;--soft:#fdeadb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#241e18;--ink:#f3ebe3;--mute:#b3a79b;--acc:#ff8a3d;--acc2:#c79bea;--line:#3a3028;--soft:#3a2616}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#241e18;--ink:#f3ebe3;--mute:#b3a79b;--acc:#ff8a3d;--acc2:#c79bea;--line:#3a3028;--soft:#3a2616}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 30px/1.15 Cambria,Georgia,serif;margin:.2em 0}h2{font:700 22px/1.2 Cambria,Georgia,serif;margin:1.2em 0 .4em}
+.brand{color:var(--acc);font-weight:700;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.mute{color:var(--mute)}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 12px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0}
+.opt:hover,.opt:focus{border-color:var(--acc);outline:none}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:10px}
+.big{font:700 28px/1.2 Cambria,Georgia,serif;color:var(--acc)}
+.pill{display:inline-block;background:var(--soft);color:var(--ink);border-radius:20px;padding:3px 12px;margin:3px 4px 3px 0;font-size:14px}
+a{color:var(--acc2);font-weight:600}ul{padding-left:20px}li{margin:6px 0}
+label.ck{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+label.ck input{width:20px;height:20px;margin:2px 0 0}
+.hide{display:none}
+@media print{body{background:#fff;color:#000}.btn,.noprint{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Sai Vidya Institute of Technology × BRS Global School</div>
+<h1>Career Compass 🧭</h1>
+<p class="mute">A 20-question check to discover where your interests and skills point after Class 10. No marks, no pass or fail.</p>
+
+<section id="start" class="card">
+<label for="nm"><b>Your name</b></label>
+<input id="nm" placeholder="e.g. Ananya" maxlength="30" autocomplete="off">
+<label for="cl"><b>Your class</b></label>
+<select id="cl"><option>Class 8</option><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option></select>
+<p class="mute">Answer honestly, think of what you <i>really</i> enjoy, not what friends choose. Takes about 5 minutes. Your answers stay on your device.</p>
+<button class="btn" id="go">Start the test →</button>
+</section>
+
+<section id="quiz" class="card hide" aria-live="polite">
+<div class="mute" id="pc"></div>
+<div class="bar" style="margin:8px 0 16px"><i id="pb" style="width:0"></i></div>
+<h2 id="qt" style="margin-top:0"></h2>
+<div id="ops"></div>
+<button class="btn alt" id="back" style="margin-top:10px">← Back</button>
+</section>
+
+<section id="res" class="hide"></section>
+<p class="mute" style="font-size:13px;margin-top:28px">This is a guidance tool, not a scientific diagnosis. Please discuss your results with your parents and teachers before choosing a course.</p>
+</main>
+<script>
+const CATS={
+E:{n:"Engineering & Technology",e:"⚙️",after:"B.E./B.Tech after PUC with Physics, Chemistry and Maths (or lateral entry after a diploma).",car:["Software developer","AI/ML engineer","Mechanical or civil engineer","Electronics engineer"],steps:["Practise maths and physics problems for 20 minutes daily.","Try a free Tinkercad project, like a simple LED circuit.","Learn basic coding on Scratch or Python."],lk:["NPTEL free courses","https://nptel.ac.in/"]},
+M:{n:"Medical & Health Sciences",e:"🩺",after:"MBBS, BDS, nursing, pharmacy and allied health, usually after PUC with Physics, Chemistry and Biology.",car:["Doctor or dentist","Nurse or physiotherapist","Pharmacist","Lab technologist"],steps:["Read your biology chapters with diagrams, not just notes.","Watch one free biology lesson a week.","Volunteer or shadow at a health camp with a parent’s permission."],lk:["Khan Academy Biology","https://www.khanacademy.org/science/biology"]},
+C:{n:"Commerce & Business",e:"📈",after:"PUC Commerce, then B.Com, BBA, CA, CS or business studies.",car:["Chartered accountant","Entrepreneur","Banker or financial analyst","Marketing manager"],steps:["Track your own pocket money for a month.","Learn how a small shop earns profit.","Read about one startup story each week."],lk:["Khan Academy Finance & Economics","https://www.khanacademy.org/economics-finance-domain"]},
+D:{n:"Polytechnic Diploma",e:"🛠️",after:"A 3-year diploma right after Class 10, practical and job-oriented, with lateral entry to B.E. in the 2nd year.",car:["Junior engineer","Technician or supervisor","Lateral-entry B.E. student","Industry trainee"],steps:["Find polytechnic colleges and branches near you.","Practise basic maths and science from your Class 10 book.","Build one small hands-on project at home."],lk:["Tinkercad (free)","https://www.tinkercad.com/"]},
+V:{n:"ITI & Vocational Skills",e:"🧰",after:"ITI and skill courses after Class 10 such as electrician, fitter, designing, hospitality or beauty and wellness.",car:["Skilled technician","Salon, studio or workshop owner","Chef or hospitality professional","Self-employed professional"],steps:["Pick one skill and practise it every week.","Explore free skill courses on the Skill India portal.","Talk to a working professional in that trade."],lk:["Skill India Digital","https://www.skillindiadigital.gov.in/"]},
+A:{n:"Arts, Design & Humanities",e:"🎨",after:"PUC Arts or any stream, then design, media, law, languages, psychology, social sciences or fine arts.",car:["Designer or animator","Journalist or writer","Lawyer","Psychologist or teacher"],steps:["Keep a small portfolio of your drawings, writing or videos.","Learn free design basics on Canva.","Read or watch something new about society each week."],lk:["Canva Design School","https://www.canva.com/"]}};
+const Q=[
+["I enjoy figuring out how machines, gadgets or apps work.","E"],["I’m good at maths and logical puzzles.","E"],["I like building or fixing things with my hands or on a computer.","E"],["I stay patient until a tricky problem is solved.","E"],
+["I feel good when I help someone who is hurt or unwell.","M"],["I find biology and the human body interesting to study.","M"],["I stay calm in stressful situations.","M"],
+["I like thinking about money, shops and how businesses earn.","C"],["I’m good at organising numbers, budgets or plans.","C"],["I enjoy selling ideas or convincing people.","C"],
+["I’d rather learn by doing practical work than long theory.","D"],["I’m quick at using tools, circuits or lab equipment.","D"],["I’d like to start working sooner, after a shorter course.","D"],
+["I enjoy skills like cooking, designing, repairing, driving or styling.","V"],["People say I’m good at something I do with my hands.","V"],["I’d love to run my own workshop, salon or studio someday.","V"],
+["I love drawing, writing, music, acting or editing videos.","A"],["I come up with creative ideas others haven’t thought of.","A"],["I enjoy debating and reading about people, history or society.","A"],["I explain things clearly when I speak or write.","A"]];
+const OPT=["Not me at all","A little like me","Mostly like me","Totally me"];
+let i=0,ans=[];
+const $=id=>document.getElementById(id),show=(id,on)=>$(id).classList.toggle("hide",!on);
+function render(){
+  $("pc").textContent="Question "+(i+1)+" of "+Q.length;$("pb").style.width=(i/Q.length*100)+"%";
+  $("qt").textContent=Q[i][0];$("ops").innerHTML="";
+  OPT.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{ans[i]=k+1;i++;i<Q.length?render():finish()};$("ops").appendChild(b)});
+  $("back").style.visibility=i?"visible":"hidden";
+}
+$("go").onclick=()=>{show("start",false);show("quiz",true);i=0;ans=[];render()};
+$("back").onclick=()=>{if(i){i--;render()}};
+function finish(){
+  show("quiz",false);
+  const sc={};Object.keys(CATS).forEach(k=>{const v=Q.map((q,j)=>q[1]===k?ans[j]:null).filter(x=>x);sc[k]=Math.round((v.reduce((a,b)=>a+b,0)-v.length)/(3*v.length)*100)});
+  const rk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]),top=rk.slice(0,3),T=CATS[rk[0]];
+  const name=$("nm").value.trim()||"Student";
+  const mkLi=a=>a.map(x=>"<li>"+x+"</li>").join("");
+  let h=`<div class="card"><div class="brand">Career Compass Card</div><p class="mute" style="margin:2px 0">${name} · ${$("cl").value} · BRS Global School</p>
+  <div class="big">${T.e} ${T.n}</div><p>is your strongest match (${sc[rk[0]]}%).</p>
+  <div>${top.map((k,n)=>`<span class="pill">${["🥇","🥈","🥉"][n]} ${CATS[k].n}</span>`).join("")}</div>
+  <h2>Your interest profile</h2>${rk.map(k=>`<div class="row"><span>${CATS[k].e} ${CATS[k].n}</span><span>${sc[k]}%</span></div><div class="bar"><i style="width:${sc[k]}%"></i></div>`).join("")}</div>
+  <div class="card"><h2 style="margin-top:0">What this path looks like</h2><p>${T.after}</p><p><b>Possible careers:</b></p><ul>${mkLi(T.car)}</ul>
+  <p>Also worth exploring: <b>${CATS[rk[1]].n}</b> and <b>${CATS[rk[2]].n}</b>. A tie or a close score means you have more than one good option.</p></div>
+  <div class="card"><h2 style="margin-top:0">🎁 Your free goodies</h2>
+  <p><b>1. Your Career Compass Card</b> (above). Take a screenshot and keep it.</p>
+  <p><b>2. A 3-step starter plan for ${T.n}</b></p><ul>${mkLi(T.steps)}</ul>
+  <p><b>3. Free learning links</b></p><ul><li><a href="${T.lk[1]}" target="_blank" rel="noopener">${T.lk[0]}</a></li><li><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">NCERT free textbooks</a></li><li><a href="https://swayam.gov.in/" target="_blank" rel="noopener">SWAYAM free online courses</a></li></ul>
+  <p><b>4. Class 10 success checklist</b></p>
+  ${["Revise one subject every day","Sleep 7–8 hours and exercise","Ask teachers about anything you don’t understand","Talk to parents about your Career Compass Card","Visit a college or polytechnic open day"].map(t=>`<label class="ck"><input type="checkbox"><span>${t}</span></label>`).join("")}</div>
+  <div class="noprint"><button class="btn" id="re">Retake the test</button></div>`;
+  $("res").innerHTML=h;show("res",true);$("re").onclick=()=>{show("res",false);show("start",true);scrollTo(0,0)};scrollTo(0,0);
+}
+</script>
+</body>
+</html>
